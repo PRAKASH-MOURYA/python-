@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Assistant - Voice Control</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎤 Google Assistant</h1>
+            <p class="subtitle">Voice-Controlled Search Assistant</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Status Card -->
+            <div class="card status-card">
+                <div class="card-header">
+                    <h2>Status</h2>
+                </div>
+                <div class="card-body">
+                    <div class="status-indicator" id="statusIndicator">
+                        <div class="pulse"></div>
+                        <span id="statusText">Ready</span>
+                    </div>
+                    <div class="last-command" id="lastCommand">
+                        <p>Last Command: <span id="commandText">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Control Card -->
+            <div class="card control-card">
+                <div class="card-header">
+                    <h2>Voice Commands</h2>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-primary btn-large" id="voiceBtn">
+                        <span class="btn-icon">🎤</span>
+                        <span class="btn-text">Start Listening</span>
+                    </button>
+                    <p class="help-text">Say "Video" to search YouTube or "Search" to search Google</p>
+                </div>
+            </div>
+
+            <!-- Manual Search Card -->
+            <div class="card search-card">
+                <div class="card-header">
+                    <h2>Manual Search</h2>
+                </div>
+                <div class="card-body">
+                    <div class="search-group">
+                        <input type="text" id="videoQuery" class="input-field" placeholder="Enter video search query...">
+                        <button class="btn btn-youtube" id="videoBtn">
+                            <span class="btn-icon">▶️</span>
+                            Search YouTube
+                        </button>
+                    </div>
+                    <div class="search-group">
+                        <input type="text" id="webQuery" class="input-field" placeholder="Enter web search query...">
+                        <button class="btn btn-google" id="webBtn">
+                            <span class="btn-icon">🔍</span>
+                            Search Google
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions Card -->
+            <div class="card instructions-card">
+                <div class="card-header">
+                    <h2>How to Use</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="instructions-list">
+                        <li>Click "Start Listening" and say <strong>"Video"</strong> to search YouTube</li>
+                        <li>Say <strong>"Search"</strong> to perform a Google web search</li>
+                        <li>Or use the manual search boxes below</li>
+                        <li>Make sure your microphone is connected and permissions are granted</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
+
